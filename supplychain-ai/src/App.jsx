@@ -3,6 +3,20 @@ import './App.css'
 function App()
 {
     return(
+<div classname="app-layout">
+        <aside>
+             <h2>SupplyChain AI</h2>
+
+              <nav>
+                  <p>Dashboard</p>
+                  <p>Products</p>
+                  <p>Warehouses</p>
+                  <p>Suppliers</p>
+                  <p>Purchase Orders</p>
+                  <p>AI Assistant</p>
+              </nav>
+        </aside>
+
        <main>
            <h1>SupplyChain AI Dashboard</h1>
            <p>Monitor your inventory and warehouses</p>
@@ -62,6 +76,7 @@ function App()
            </p>
 
        </main>
+  </div>
     )
 }
 
