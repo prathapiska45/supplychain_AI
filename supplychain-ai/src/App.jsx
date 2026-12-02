@@ -1,5 +1,13 @@
 import './App.css'
 import { useState } from 'react'
+import Sidebar from './components/sidebar'
+import Dashboard from './components/dashboard'
+import Products from './components/products'
+import Warehouses from './components/warehouses'
+import Suppliers from './components/suppliers'
+import PurchaseOrders from './components/purchaseorders'
+import AiAssistant from './components/aiassistant'
+
 
 function App()
 {
@@ -8,80 +16,25 @@ function App()
 
     return(
 <div className="app-layout">
-        <aside>
-             <h2>SupplyChain AI</h2>
-
-              <nav>
-                  <p className={activePage==='Dashboard'? 'active' : ''} onclick={()=>setActivePage('Dashboard')}>Dashboard</p>                  
-                  <p className={activePage === 'Products' ? 'active' : ''} onClick={() => setActivePage('Products')}>Products</p>
-                  <p className={activePage === 'Warehouses' ? 'active' : ''} onClick={() => setActivePage('Warehouses')}>Warehouses</p>
-                  <p className={activePage === 'Suppliers' ? 'active' : ''} onClick={() => setActivePage('Suppliers')}>Suppliers </p>
-                  <p className={activePage === 'Purchase Orders' ? 'active' : ''}onClick={() => setActivePage('Purchase Orders')}>Purchase Orders</p>
-                  <p className={activePage === 'AI Assistant' ? 'active' : ''} onClick={() => setActivePage('AI Assistant')} > AI Assistant</p>  
-              </nav>
-        </aside>
+         <Sidebar activePage={activePage} setActivePage={setActivePage}/>
 
        <main>
-           <h1>SupplyChain AI Dashboard</h1>
-           <p>Monitor your inventory and warehouses</p>
+         
+   {activePage=== 'Dashboard' && <Dashboard/>}
 
-           <p>
-                <section>
-                  <article>
-                     <h2>Total products</h2>
-                     <p>120</p>
-                  </article>
+   {activePage === 'Products' &&  <Products/>}
 
-                  <article>
-                    <h2>warehouses</h2>
-                    <p>4</p>
-                  </article>
+   {activePage==='Warehouses' && <Warehouses/> }
 
-                  <article>
-                    <h2>low Stock Items</h2>
-                    <p>8</p>
-                  </article>
+   {activePage === 'Suppliers' && <Suppliers/> }
 
-                  <article>
-                     <h2>Pending orders</h2>
-                     <p>12</p>
-                  </article>
-                </section>
+   {activePage === 'Purchase Orders' && <PurchaseOrders/>}
 
-            <h2>low Stock Product</h2>
-            <table>
-                <thead>
-                   <tr>
-                     <th>Product</th>
-                     <th>Warehouse</th>
-                     <th>current stock</th>
-                     <th>reorder level</th>
-                     <th>status</th>
-                   </tr>
-                </thead>
-                  <tbody>
-                     <tr>
-                      <td>Wireless Mouse</td>
-                      <td>chennai warehouse</td>
-                      <td>8</td>
-                      <td>20</td>
-                      <td>low Stock</td>
-                     </tr>
+   {activePage === 'AI Assistant' && <AiAssistant/>}
 
-                     <tr>
-                        <td>printer paper</td>
-                        <td>banglore warehouse</td>
-                        <td>5</td>
-                        <td>15</td>
-                        <td>critical</td>
-                     </tr>
-                  </tbody>
-            </table>
-           </p>
-
-       </main>
+      </main>
   </div>
     )
-}
+   }
 
 export default App
